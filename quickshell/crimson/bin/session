@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Started by Hyprland once per session. A failed initial shell start brings back the original daemons.
+set -u
+shell_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)" || exit 1
+start=$SECONDS
+unset CRIMSON_PREVIEW
+export CRIMSON_WORKSHOP_MANAGED=1
+quickshell --no-duplicate --path "$shell_dir"
+result=$?
+if (( result != 0 && result != 130 && result != 143 && SECONDS - start < 15 )); then
+    for service in waybar mako nwg-dock-hyprland; do
+        if command -v "$service" >/dev/null && ! pgrep -fxu "$(id -u)" "$service" >/dev/null 2>&1; then
+            "$service" &
+        fi
+    done
+fi
+exit "$result"
