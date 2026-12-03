@@ -7,6 +7,7 @@ Card {
     id: card
     required property var media
     property bool interactive: true
+    property bool visualize: false
     property bool expanded: false
     readonly property bool hasProgress: expanded && !!player?.positionSupported
         && !!player?.lengthSupported && player.length > 0
@@ -32,7 +33,7 @@ Card {
     }
     readonly property var player: media.player
     implicitWidth: 350
-    implicitHeight: expanded ? (hasProgress ? 194 : 181) : 125
+    implicitHeight: visualize ? 215 : expanded ? (hasProgress ? 194 : 181) : 125
 
     color: expanded ? "transparent" : Theme.glass
     border.width: expanded ? 0 : 1
@@ -116,7 +117,7 @@ Card {
             }
         }
         Rectangle {
-            visible: card.hasProgress
+            visible: card.hasProgress && !card.visualize
             Layout.fillWidth: true
             Layout.preferredHeight: 3
             radius: 2
@@ -128,6 +129,14 @@ Card {
                 radius: parent.radius
                 color: "#7ae2ef"
             }
+        }
+
+        AudioSpectrum {
+            visible: card.visualize
+            Layout.fillWidth: true
+            Layout.preferredHeight: 24
+            playing: !!card.player?.isPlaying
+            progress: card.progress
         }
     }
 }

@@ -93,6 +93,7 @@ ColumnLayout {
         Layout.fillWidth: true
         media: stack.desktopState.media
         expanded: true
+        visualize: true
         visible: !!player
     }
 }

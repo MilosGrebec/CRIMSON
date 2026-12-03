@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=CRIMSON
+Description=Crimson city login for SDDM
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=crimson
+QtVersion=6

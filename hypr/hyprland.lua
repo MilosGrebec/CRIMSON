@@ -483,3 +483,8 @@ hl.on("window.minimize", function(window, minimized)
 end)
 end
 -- END CRIMSON MINIMIZE
+hl.window_rule({
+    name = "crimson-vscode-sdr",
+    match = { class = "(?i)^(code|code-oss|com[.]visualstudio[.]code)$" },
+    no_auto_hdr = true,
+})
