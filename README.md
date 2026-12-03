@@ -64,10 +64,19 @@ This is a snapshot of my daily Arch Linux configuration, built on **Hyprland 0.5
 
 4. When you're ready to use it as your shell, copy `quickshell/crimson/` to `${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/crimson/`, merge the relevant Lua files under `hypr/`, and sign into a new Hyprland session. Use your own image files for Hyprpaper, Hyprlock, and the optional SDDM theme. For SDDM, match the image filename referenced in its `Main.qml` and preview the theme before enabling it.
 
-The screenshot shows my personal desktop. Its wallpaper and third-party artwork are separate from the configuration.
+## Design and artwork
+
+CRIMSON started as a crimson-red Hyprland theme and evolved into a cyberpunk-inspired desktop shell.
+
+The screenshot shows my personal desktop. The wallpaper and other third-party artwork are separate from the configuration.
+
+Cyberpunk 2077 was developed by CD Projekt Red. CRIMSON is an independent project.
+
+Wallpaper source: [Porsche × Cyberpunk 2077 on HDQwalls](https://hdqwalls.com/porsche-x-cyberpunk-2077-wallpaper).
 
 ## References
 
-- [Hyprland](https://hypr.land/) and [Quickshell](https://quickshell.org/) provide the compositor and shell framework.
-- [CAVA](https://github.com/karlstav/cava) provides the live audio spectrum.
-- [Cyber](https://github.com/nodegin/Cyber) and [end-4's dotfiles](https://github.com/end-4/dots-hyprland) were visual references for Linux desktop customization.
+- [Hyprland](https://hypr.land/) is the Wayland compositor.
+- [Quickshell](https://quickshell.org/) is the QML framework behind the desktop shell.
+- [CAVA](https://github.com/karlstav/cava) drives the live audio spectrum.
+- [Cyber](https://github.com/nodegin/Cyber) and [end-4’s dotfiles](https://github.com/end-4/dots-hyprland) were visual references for the desktop design.
